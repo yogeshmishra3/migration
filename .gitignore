@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Build artifacts
+backend/logs/
+frontend/dist/
+
+# DB exports — keep schema in repo, do not commit data dumps
+db/data/
+db/mysql_seed.sql
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Backup file (move to secure storage, not the repo)
+*.bak

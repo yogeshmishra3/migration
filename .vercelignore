@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+**/.env
+**/.env.local
+docs/PROJECT_OVERVIEW.docx
+docs/build_overview_docx.py
+db/mysql_seed.sql
+db/mysql_schema.sql
+db/postgres_seed.sql
+db/postgres_schema.sql
+db/load_postgres.js
+db/_*
+backend/src/scripts/load_mysql.js
+backend/src/scripts/load_postgres.js
+backend/src/scripts/test_mssql.js
