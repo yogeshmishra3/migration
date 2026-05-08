@@ -1,12 +1,11 @@
 // Vercel serverless catch-all for /api/*. Wraps the existing Express app so we
 // don't have to fork the route logic — same `buildApp()` we use for local dev.
 //
-// Cold start cost: ~2s for the mssql pool to connect. Subsequent warm requests
-// reuse the cached app + pool.
+// Routing: vercel.json rewrites /api/(.*) → /api/index. Vercel preserves the
+// original request URL on req.url when rewriting to a function, so Express
+// sees `/api/auth/login` and routes through the mounted /api/auth router.
 //
-// Filename uses Vercel's single-bracket catch-all syntax (`[...slug].js`) —
-// the double-bracket form `[[...slug]].js` is Next.js-only and doesn't route
-// in raw Vercel API functions.
+// Cold start ≈ 2s (mssql pool connect). Subsequent warm requests reuse the app.
 
 import { buildApp } from '../backend/src/app.js';
 
